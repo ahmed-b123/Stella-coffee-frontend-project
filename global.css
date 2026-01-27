@@ -1,14 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --deep-forest-green: #1B3022;
+  --stella-gold: #C5A059;
+  --antique-cream: #F9F5EB;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide the default cursor globally */
+/* html, body {
+  cursor: none !important;
+} */
+
+/* Ensure interactive elements also hide the cursor */
+/* a, button, select, input {
+  cursor: none !important;
+} */
+
 body {
-  font-family: 'SF Pro Text', 'SF Pro Icons', 'Helvetica Neue', 'Helvetica',
-    'Arial', sans-serif;
-  margin: 0 auto;
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--antique-cream);
+  color: var(--deep-forest-green);
   font-size: 16px;
-  line-height: 1.65;
-  word-break: break-word;
-  font-kerning: auto;
-  font-variant: normal;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  hyphens: auto;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 95vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* Example Global Rule */
+h1, h2, .displayFont {
+  font-family: 'DisplayFontName', serif; /* Replace with your specific Display font */
+}
+
+body, button, p, span {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* 1. Scrollbar Width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* 2. The Track (Deep Forest Green) */
+::-webkit-scrollbar-track {
+  background-color: #05140e; 
+}
+
+/* 3. The Thumb (Golden Indicator) */
+::-webkit-scrollbar-thumb {
+  background-color: #d4bc82;
+  border-radius: 0; /* Square edges */
+}
+
+/* 4. Thumb Hover Effect */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #b08d57;
+}
+
+/* 5. The "Nuke" for the Arrows */
+/* We target every possible button state to ensure they vanish */
+::-webkit-scrollbar-button:single-button {
+  background-color: #05140e;
+  display: block;
+  border-style: none;
+  height: 0;
+  width: 0;
+}
+
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment,
+::-webkit-scrollbar-button:vertical:start:increment,
+::-webkit-scrollbar-button:vertical:end:decrement {
+  display: none;
+}
+
+/* Firefox Support (Firefox doesn't show arrows by default, so this is safe) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4bc82 #05140e;
 }

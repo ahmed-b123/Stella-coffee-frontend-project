@@ -1,0 +1,131 @@
+.section {
+  padding: 100px 20px;
+  background-color: #F9F5EB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: url(../public/categories-bg-2.jpeg);
+  background-size: cover;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mainTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1B3022;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background-color: #C5A059; /* Stella Gold */
+}
+
+.mainSubtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  color: #1B3022;
+  opacity: 0.7;
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: flex;
+  justify-content: center;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px 20px;
+  padding-bottom: 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-color: transparent;
+  transition: background-color 0.4s ease;
+}
+
+.card:hover {
+  background-color: rgba(27, 48, 34, 0.02);
+}
+
+.imageWrapper {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.1));
+}
+
+.cardTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #C5A059; /* Stella Gold */
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.cardSubtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  color: #1B3022;
+  opacity: 0.8;
+  max-width: 240px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.buttonWrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 20px;
+}
+
+.primaryBtn {
+  background: linear-gradient(90deg, #9d7c4a 0%, #d4bc82 100%);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: filter 0.3s ease;
+}
+
+.primaryBtn:hover {
+  filter: brightness(1.1);
+}

@@ -1,71 +1,108 @@
-import { useCallback, useEffect, useState } from 'react'
-import Button from '../components/Button'
-import ClickCount from '../components/ClickCount'
-import styles from '../styles/home.module.css'
+import { useState, useEffect } from 'react'
+import { AnimatePresence, motion } from 'framer-motion' // Ensure you are using framer-motion or motion/react
+import styles from '../styles/home.module.css';
 
-function throwError() {
-  console.log(
-    // The function body() is not defined
-    document.body()
-  )
-}
+// Components
+import Navbar from '../components/Navbar';
+import PillLabel from '../components/PillLabel';
+import HeroContent from '../components/HeroContent';
+import HeroActions from '../components/HeroActions';
+import HeroFeatures from '../components/HeroFeatures';
+import StatGrid from '../components/StatGrid';
+import BrandRating from '../components/BrandRating';
+import MediaCarousel from '../components/MediaCarousel';
+import AboutProduct from '../components/AboutProduct';
+import Preloader from '../components/Preloader'; // Import the new Preloader
 
-function Home() {
-  const [count, setCount] = useState(0)
-  const increment = useCallback(() => {
-    setCount((v) => v + 1)
-  }, [setCount])
+import ProductCategories from '../components/ProductCategories';
+import ProductUniverse from '../components/ProductUniverse';
+import BrandExperience from '../components/BrandExperience';
+import CapsuleSection from '../components/CapsuleSection';
+import Footer from '../components/Footer';
+import Testimonials from '../components/Testimonials';  
+import SocialGrid from '../components/SocialGrid';
+
+export default function Home() {
+  const [loading, setLoading] = useState(true)
+  const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
-    const r = setInterval(() => {
-      increment()
-    }, 1000)
+    // 1. Handling the Preloader Timer
+    const timer = setTimeout(() => {
+      setLoading(false)
+    }, 5000)
 
-    return () => {
-      clearInterval(r)
+    // 2. Handling Navbar Scroll State
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
     }
-  }, [increment])
+
+    window.addEventListener('scroll', handleScroll)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
 
   return (
-    <main className={styles.main}>
-      <h1>Fast Refresh Demo</h1>
-      <p>
-        Fast Refresh is a Next.js feature that gives you instantaneous feedback
-        on edits made to your React components, without ever losing component
-        state.
-      </p>
-      <hr className={styles.hr} />
-      <div>
-        <p>
-          Auto incrementing value. The counter won't reset after edits or if
-          there are errors.
-        </p>
-        <p>Current value: {count}</p>
-      </div>
-      <hr className={styles.hr} />
-      <div>
-        <p>Component with state.</p>
-        <ClickCount />
-      </div>
-      <hr className={styles.hr} />
-      <div>
-        <p>
-          The button below will throw 2 errors. You'll see the error overlay to
-          let you know about the errors but it won't break the page or reset
-          your state.
-        </p>
-        <Button
-          onClick={(e) => {
-            setTimeout(() => document.parentNode(), 0)
-            throwError()
-          }}
-        >
-          Throw an Error
-        </Button>
-      </div>
-      <hr className={styles.hr} />
-    </main>
+    <>
+      <AnimatePresence mode="wait">
+        {loading && (
+          <motion.div
+            key="preloader"
+            exit={{ opacity: 0, scale: 1.1 }} // Adds a slight zoom out as it disappears
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            style={{ position: 'fixed', zIndex: 9999, width: '100%', height: '100%' }}
+          >
+            <Preloader />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: loading ? 0 : 1 }}
+        transition={{ duration: 1.2, delay: 0.2 }}
+      >
+        <Navbar isScrolled={isScrolled} />
+        
+        <section className={styles.banner}>
+          {/* Hero Background Video */}
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline 
+            className={styles.bannerVideo}
+          >
+            <source src="/banner-video.mp4" type="video/mp4" />
+          </video>
+          
+          {/* Subtle overlay to ensure white text pops */}
+          <div className={styles.bannerOverlay} />
+
+          <div className={styles.bannerContent}>
+            <PillLabel />
+            <HeroContent />
+            <BrandRating />
+            <HeroActions />
+            <HeroFeatures />
+            {/* <div className={styles.statWrapper}>
+              <StatGrid />
+            </div> */}
+          </div>
+        </section>
+
+        <MediaCarousel />
+        <AboutProduct />
+        {/* <ProductCategories /> */}
+        <ProductUniverse />
+        <BrandExperience />
+        <CapsuleSection />
+        <Testimonials />
+        <SocialGrid />
+        <Footer />
+      </motion.main>
+    </>
   )
 }
-
-export default Home

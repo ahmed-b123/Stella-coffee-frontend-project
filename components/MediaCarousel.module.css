@@ -1,0 +1,78 @@
+.section {
+  background-color: #F9F5EB;
+  padding: 3rem 0; /* Slightly more padding for the larger logos */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 3rem; /* More breathing room */
+}
+
+.carouselContainer {
+  width: 100%;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 10%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 8rem; /* Increased gap for larger images */
+  padding-left: 8rem;
+  animation: scrollMarquee 40s linear infinite;
+  align-items: center; /* Ensures logos of different shapes align on center line */
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  height: 55px; /* Increased from 35px */
+  width: auto;
+  object-fit: contain;
+  opacity: 0.8;
+  filter: grayscale(1);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.logo:hover {
+  opacity: 1;
+  filter: grayscale(0);
+  transform: scale(1.1); /* More noticeable pop */
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* On mobile, we might want to shrink them back slightly so they fit */
+@media (max-width: 768px) {
+  .logo {
+    height: 40px;
+  }
+  .track {
+    gap: 4rem;
+  }
+}

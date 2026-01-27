@@ -1,0 +1,200 @@
+.container {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr; /* Image takes up more space */
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 0;
+  align-items: center;
+}
+
+/* Gallery Section - Scaling it up */
+.gallery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.visualStack {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.mainBox {
+  width: 100%;
+  height: auto;
+  z-index: 2;
+  object-fit: contain;
+}
+
+.floatingCapsule {
+  position: absolute;
+  bottom: 5%;
+  right: 15%;
+  width: 160px;
+  z-index: 3;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+}
+
+.groundShadow {
+  position: absolute;
+  bottom: 0;
+  width: 70%;
+  height: 60px;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, transparent 75%);
+  z-index: 1;
+}
+
+.navArrow {
+  background: none;
+  border: none;
+  color: #1B3022;
+  opacity: 0.2;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  position: absolute;
+  z-index: 5;
+  transform: translateX(15px);
+}
+.navArrow:nth-of-type(2) {
+  background: none;
+  border: none;
+  color: #1B3022;
+  opacity: 0.2;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  position: absolute;
+  z-index: 5;
+  transform: translateX(520px);
+}
+
+.navArrow:hover { opacity: 1; }
+
+/* Right Side - Refined and Tightened */
+.title {
+  color: #1B3022;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 40px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  margin-bottom: 20px;
+  margin-top: -20px;
+  color: #333;
+  font-weight: 500;
+}
+
+.promoLabel {
+    width: fit-content;
+    border: 2px solid #EB3A40;
+    color: #EB3A40;
+    padding: 6px 20px;
+    margin-bottom: 15px;
+}
+
+.promoLabel p {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    transform: translateY(1px)
+}
+
+.processLabel {
+    width: fit-content;
+    border: 1px solid #1F8A58;
+    padding: 6.5px 17px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.processLabel p {
+    color: #1F8A58;
+    font-size: 0.75rem;
+
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+
+.attributeRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+    gap: 15px;
+}
+
+.attrLabel {
+    width: fit-content;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.scale { display: flex; gap: 5px; }
+
+.scaleActive, .scaleInactive {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+}
+
+.scaleActive { background: #C5A059; }
+.scaleInactive { background: rgba(27, 48, 34, 0.1); }
+
+.purchaseBox {
+  border: 1px solid rgba(27, 48, 34, 0.15);
+  background: white;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+
+.priceDisplay { display: flex; align-items: baseline; gap: 4px; }
+.price { font-size: 2rem; font-weight: 800; color: #1B3022; }
+.vat { font-size: 0.7rem; font-weight: 700; opacity: 0.5; }
+
+.ctaRow {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.addBtn {
+  flex: 2;
+  background: #1B3022;
+  color: #F9F5EB;
+  border: none;
+  padding: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.counter {
+  flex: 1;
+  border: 1px solid rgba(27, 48, 34, 0.2);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.counter button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}

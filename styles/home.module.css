@@ -1,11 +1,66 @@
-.main {
-  padding: 20px 20px 60px;
-  max-width: 680px;
-  margin: 0 auto;
+.banner {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 60px;
+  position: relative; /* Container for the absolute video */
+  overflow: hidden;
+  background-color: #0b1d16; /* Fallback brand color */
 }
 
-.hr {
-  border: none;
-  border-bottom: 1px solid #efefef;
-  margin: 3em auto;
+.bannerVideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1; /* Lowest layer */
+}
+
+.bannerOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* A radial or linear gradient helps focus the eye on the center text */
+  /* background: radial-gradient(
+    circle at center, 
+    rgba(0, 0, 0, 0.2) 0%, 
+    rgba(0, 0, 0, 0.6) 100%
+  ); */
+  z-index: 2;
+}
+
+.bannerContent {
+  position: relative; /* Lifts content above the video */
+  max-width: 1200px;
+  width: 100%;
+  z-index: 3; /* Highest layer */
+}
+
+.statWrapper {
+  margin-top: 5rem;
+  position: relative;
+  z-index: 3;
+}
+
+.bannerVideo, .bgVideo {
+  position: absolute;
+  top: 50%; /* Center vertically */
+  left: 50%; /* Center horizontally */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+  /* The Magic Fix: Scale and Offset */
+  transform: translate(-50%, -50%) scale(1.05); 
+  
+  /* Optimization: Prevents the video from looking 'shaky' during scale */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  
+  z-index: 1;
 }
