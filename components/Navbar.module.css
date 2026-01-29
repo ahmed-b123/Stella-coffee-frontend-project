@@ -166,6 +166,9 @@
     cursor: pointer;
     outline: none;
   }
+  .menuToggle.altModeIcon {
+    color: #1B3022;
+  }
 
   /* --- OVERLAY --- */
   .overlay {
@@ -188,6 +191,8 @@
     max-width: 400px;
     height: 100vh;
     background-color: #F9F5EB;
+    background: url(../public/mobile-menu-bg.jpeg) no-repeat center center;
+    background-size: cover;
     z-index: 1500;
     display: flex;
     flex-direction: column;

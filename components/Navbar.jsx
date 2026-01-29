@@ -79,7 +79,7 @@ const Navbar = ({ mode = 1 }) => {
             Commander
           </Link>
 
-          <button className={styles.menuToggle} onClick={() => setMenuOpen(true)}>
+          <button className={`${styles.menuToggle} ${mode !== 1 ? styles.altModeIcon : ""}`} onClick={() => setMenuOpen(true)}>
             <Menu size={28} />
           </button>
         </div>

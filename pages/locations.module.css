@@ -1,0 +1,290 @@
+/* --- PREVIOUS CONTAINER STYLES REMAIN THE SAME --- */
+.pageContainer {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100vh;
+  background-color: #F9F5EB;
+  font-family: 'Montserrat', sans-serif;
+  color: #1B3022;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 35%;
+  height: 100%;
+  background-color: #F9F5EB;
+  border-right: 1px solid rgba(27, 48, 34, 0.1);
+  overflow-y: auto;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: #C5A059 #F9F5EB;
+  background: url(../public/texture2.jpeg) no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.sidebarContent { padding: 2.5rem; }
+
+/* ... (Keep Header, Input, Filter styles from previous step) ... */
+.header h1 { 
+    font-size: 2rem; 
+    font-weight: 700; 
+    margin-bottom: 1rem; 
+    font-family: 'Montserrat', sans-serif;
+}
+.header h1 span { color: #C5A059; }
+.searchWrapper { position: relative; margin-bottom: 1rem; }
+.searchInput { width: 100%; padding: 1rem 1rem 1rem 3rem; border: 1px solid rgba(27, 48, 34, 0.2); border-radius: 50px; outline: none; }
+.searchIcon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: #C5A059; }
+.filterBar { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; }
+.filterBtn { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.85rem; border: 1px solid rgba(27, 48, 34, 0.2); background: transparent; cursor: pointer; }
+.filterBtn.active { background-color: #1B3022; color: #F9F5EB; border-color: #1B3022; }
+.divider { 
+    border: 0; 
+    height: 1px; 
+    background: rgba(27, 48, 34, 0.1); 
+    margin: 1rem 0; 
+    margin-bottom: 1.5rem;
+}
+.listTitle { 
+    font-size: 1rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.1em; 
+    margin-bottom: 0.9rem; 
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* --- LOADING SKELETONS --- */
+.locationCardSkeleton {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(27, 48, 34, 0.05);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+.cardHeaderSkeleton { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.skeletonTitle { width: 60%; height: 18px; background: rgba(27, 48, 34, 0.1); border-radius: 4px; }
+.skeletonDot { width: 10px; height: 10px; background: rgba(27, 48, 34, 0.1); border-radius: 50%; }
+.skeletonLineLong { width: 90%; height: 10px; background: rgba(27, 48, 34, 0.05); margin-bottom: 8px; border-radius: 4px; }
+.skeletonLineShort { width: 40%; height: 10px; background: rgba(27, 48, 34, 0.05); margin-bottom: 20px; border-radius: 4px; }
+.skeletonBtn { width: 120px; height: 40px; background: rgba(27, 48, 34, 0.05); border-radius: 50px; }
+
+
+/* --- REAL LOCATION CARDS --- */
+.realCard {
+  background: #FFFFFF;
+  padding: 1.5rem;
+  border-radius: 4px; /* Slightly sharper corners for luxury feel */
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(27, 48, 34, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle left gold border on hover */
+.realCard:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  background-color: rgba(0,0,0,0.01);
+}
+
+.cardTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.storeName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1B3022;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.statusBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #F9F5EB;
+  background-color: #C5A059; /* Stella Gold */
+  padding: 2px 8px;
+  padding-top: 3px;
+  border-radius: 4px;
+}
+
+.statusBadge.closed {
+  background-color: #e5e5e5;
+  color: #666;
+}
+
+.storeAddress {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.cardMeta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: #1B3022;
+  opacity: 0.8;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cardActions {
+  display: flex;
+  gap: 10px;
+}
+
+.actionBtnPrimary {
+  flex: 1;
+  background-color: #1B3022;
+  color: #F9F5EB;
+  padding: 0.8rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+}
+.actionBtnPrimary:hover { background-color: #2a4533; }
+
+.actionBtnSecondary {
+  flex: 1;
+  background-color: transparent;
+  color: #1B3022;
+  border: 1px solid #1B3022;
+  padding: 0.8rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.actionBtnSecondary:hover { background-color: #1B3022; color: #fff; }
+
+
+/* --- RIGHT SIDE: MAP --- */
+.mapContainer {
+  flex: 1;
+  height: 100%;
+  background-color: #E5E5E5;
+  position: relative;
+}
+
+.mapPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(27, 48, 34, 0.3);
+  gap: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* The Green View (Map Loaded State) */
+.mapView {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.dummyMapSurface {
+  width: 100%;
+  height: 100%;
+  /* background-color: #1B3022;  */
+}
+
+/* "Fermer" Button */
+.closeMapBtn {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: #000000;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  z-index: 20; /* Ensure it floats above the map */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+
+.closeMapBtn:hover {
+  transform: translateY(-2px);
+}
+
+/* --- MOBILE --- */
+@media (max-width: 1024px) {
+  .pageContainer { flex-direction: column; height: auto; }
+  .sidebar { width: 100%; height: 60vh; border-right: none; }
+  .mapContainer { width: 100%; height: 40vh; }
+  /* On mobile, maybe move the Fermer button to top right or make it smaller */
+  .closeMapBtn { bottom: 1rem; right: 1rem; padding: 10px 20px; font-size: 0.75rem; }
+}
+
+/* Add this to your locations.module.css */
+.actualMap {
+  width: 100%;
+  height: 100%;
+}
+
+/* Optional: If you want the map to have a dark theme to match your brand */
+/* You would usually set this via a Map ID in the Google Cloud Console, 
+but this ensures the container is ready. */
+/* Update these in locations.module.css */
+.mapView {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #ffffff; /* Change from #1B3022 to white or light grey */
+}
+
+.actualMap {
+  width: 100%;
+  height: 100%;
+  /* Ensure no filters are applied globally */
+  filter: none !important; 
+}
+
+/* This tells CSS Modules to treat this selector as a standard global one */
+.mapView :global([data-testid="google-map"]) {
+  filter: none !important;
+}
+
+/* Also, ensure the internal map canvas doesn't have a background color conflict */
+.mapView :global(.gm-style) {
+  background-color: transparent !important;
+}
