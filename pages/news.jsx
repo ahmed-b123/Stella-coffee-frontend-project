@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 import styles from './news.module.css';
 import NewsHeader from '../components/NewsHeader';
 import NewsBanner from '../components/NewsBanner';
+import NewsGrid from '../components/NewsGrid';
 
 const News = () => {
   // Page transition settings
@@ -39,6 +40,7 @@ const News = () => {
         {/* The sections we figure out later will be injected here */}
         <NewsHeader />
         <NewsBanner />
+        <NewsGrid />
       </motion.main>
 
       <Footer />

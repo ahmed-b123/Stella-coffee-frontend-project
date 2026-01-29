@@ -1,13 +1,15 @@
 .container {
-  padding: 20px 5%;
+  padding: 0 5%;
   display: flex;
   justify-content: center;
+  width: 95vw;
+  max-width: 1600px;
+  margin-bottom: 40px;
 }
 
 .card {
   display: flex;
   width: 100%;
-  max-width: 1000px;
   background-color: transparent; /* Keeping it clean and integrated */
   gap: 40px;
   align-items: center;

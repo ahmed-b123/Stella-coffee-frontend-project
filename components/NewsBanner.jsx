@@ -20,7 +20,7 @@ const NewsBanner = () => {
         {/* Left: Image Side */}
         <div className={styles.imageWrapper}>
           <img 
-            src="/public/john-wick-banner.jpg" 
+            src="/jl-mosaique.webp" 
             alt="John Wick Chapter 4" 
             className={styles.image} 
           />
@@ -29,16 +29,16 @@ const NewsBanner = () => {
         {/* Right: Content Side */}
         <div className={styles.content}>
           <div className={styles.metaTop}>
-            <div className={styles.sourceLogo}>
-              <img src="/public/netflix-icon.png" alt="Netflix" />
-            </div>
-            <span className={styles.sourceName}>Netflix</span>
+            {/* <div className={styles.sourceLogo}>
+              <img src="https://upload.wikimedia.org/wikipedia/fr/2/26/Mosaique_fm_logo.png" alt="Netflix" />
+            </div> */}
+            <span className={styles.sourceName}>Mosaïque</span>
             <span className={styles.dot}>•</span>
             <span className={styles.timeAgo}>12 minutes ago</span>
           </div>
 
           <h2 className={styles.title}>
-            Where To Watch 'John Wick: Chapter 4'
+            Lahmar: Le marché inondé de café de contrebande 'au mauvais goût' 
           </h2>
 
           <p className={styles.excerpt}>

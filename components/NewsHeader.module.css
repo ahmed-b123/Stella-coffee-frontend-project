@@ -1,5 +1,6 @@
 .headerSection {
   padding: 40px 5%; /* Reduced top/bottom padding */
+  padding-top: 10px;
   display: flex;
   justify-content: center;
   width: 95vw;
