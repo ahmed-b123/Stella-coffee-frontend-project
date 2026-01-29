@@ -51,14 +51,14 @@ const ProductsGrid = () => {
   return (
     <div className={styles.gridContainer}>
       {/* Featured Wide Card */}
-      <motion.div 
+      {/* <motion.div 
         className={styles.heroCard}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
         <img src="/product-banner-1.jpg" alt="Winter Collection" className={styles.heroImage} />
-      </motion.div>
+      </motion.div> */}
 
       {/* Product List */}
       {products.map(product => (

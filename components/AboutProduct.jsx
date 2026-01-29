@@ -13,7 +13,7 @@ const AboutProduct = () => {
         playsInline 
         className={styles.bgVideo}
       >
-        <source src="/about-video.mp4" type="video/mp4" />
+        <source src="/about-video-1.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 

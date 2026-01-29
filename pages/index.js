@@ -75,7 +75,7 @@ export default function Home() {
             playsInline 
             className={styles.bannerVideo}
           >
-            <source src="/banner-video.mp4" type="video/mp4" />
+            <source src="/banner-video-1.mp4" type="video/mp4" />
           </video>
           
           {/* Subtle overlay to ensure white text pops */}
