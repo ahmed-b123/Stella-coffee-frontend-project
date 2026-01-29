@@ -38,7 +38,7 @@ const NewsBanner = () => {
           </div>
 
           <h2 className={styles.title}>
-            Lahmar: Le marché inondé de café de contrebande 'au mauvais goût' 
+            Si Jasser Lahmar attala allahou fi 3omrihi w abkahou lana 🙏🤲 
           </h2>
 
           <p className={styles.excerpt}>
